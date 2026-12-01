@@ -26,7 +26,7 @@ Cliente IPTV de alto desempenho desenvolvido nativamente em **BrightScript** e *
 ## Feramentas Utilizadas 
 - **Antigravity com Gemini Pro**
 
-## PRIVACIDADE E SEGURANCA 
+## PRIVACIDADE E SEGURANÇA 
 
 - **1. Armazenamento Local**: Suas credênciais IPTV, favoritos, historico e configurações são armazenados exclusivamente na memoria local do seu dispositivo Roku de forma protegida. 
 - **2. Sem Coleta de Dados**: Este aplicativo não envia, vende ou compartilha suas credênciais, listas ou habitos de visualização para servidores de terceiros. 
