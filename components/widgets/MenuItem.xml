@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MenuItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onContentChange" />
+        <field id="focusPercent" type="float" onChange="onFocusChange" />
+        <field id="listHasFocus" type="boolean" onChange="onFocusChange" />
+    </interface>
+    <children>
+        <Poster id="bg" uri="pkg:/images/card_bg.9.png" width="380" height="68" opacity="0.35" />
+        <Poster id="focusBorder" uri="pkg:/images/btn_focus.9.png" width="380" height="68" visible="false" />
+        <Rectangle id="activeBar" width="5" height="40" translation="[4, 14]" color="0x00A8FFFF" visible="false" />
+        <Poster id="icon" width="30" height="30" translation="[20, 19]" loadDisplayMode="scaleToFit" />
+        <Label id="titleLabel" translation="[64, 12]" width="296" height="28" font="font:SmallBoldSystemFont" color="0xF1F5F9FF" />
+        <Label id="subLabel" translation="[64, 40]" width="296" height="20" font="font:SmallestSystemFont" color="0x94A3B8FF" />
+    </children>
+    <script type="text/brightscript" uri="pkg:/components/widgets/MenuItem.brs" />
+</component>

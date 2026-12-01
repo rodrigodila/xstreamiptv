@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ChannelPlayerScene" extends="Group">
+    <interface>
+        <field id="playRequest" type="assocarray" />
+        <field id="eventOutput" type="assocarray" />
+        <function name="onShow" />
+        <function name="onHide" />
+    </interface>
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x000000FF" />
+        <Video id="videoPlayer" width="1920" height="1080" enableUI="false" visible="false" />
+
+        <!-- Indicador de Buffering -->
+        <Group id="bufferingGroup" translation="[880, 460]" visible="false">
+            <Poster uri="pkg:/images/panel_bg.9.png" width="160" height="160" />
+            <BusySpinner id="spinner" translation="[48, 32]" />
+            <Label text="Carregando..." translation="[0, 118]" width="160" height="28" horizAlign="center" font="font:SmallestBoldSystemFont" color="0xE2E8F0FF" />
+        </Group>
+
+        <!-- OSD Overlay (Barra superior e inferior) -->
+        <Group id="osdGroup" visible="false">
+            <!-- Topo -->
+            <Rectangle width="1920" height="140" color="0x060B16D8" />
+            <Poster id="osdLogo" translation="[56, 28]" width="120" height="76" loadDisplayMode="scaleToFit"
+                loadingBitmapUri="pkg:/images/placeholder_channel.png"
+                failedBitmapUri="pkg:/images/placeholder_channel.png" />
+            <Label id="osdTitle" translation="[196, 26]" width="1200" height="40" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
+            <Label id="osdSubTitle" translation="[196, 72]" width="1200" height="30" font="font:SmallSystemFont" color="0x38BDF8FF" />
+            <Label id="osdClock" translation="[1620, 36]" width="240" height="36" horizAlign="right" font="font:MediumBoldSystemFont" color="0xE2E8F0FF" />
+
+            <!-- Rodape -->
+            <Rectangle translation="[0, 820]" width="1920" height="260" color="0x060B16E6" />
+            <Label id="osdEpgLabel" translation="[64, 838]" width="1792" height="28" font="font:SmallBoldSystemFont" color="0x38BDF8FF" />
+
+            <!-- Barra de Progresso -->
+            <Label id="osdPosLabel" translation="[64, 882]" width="120" height="26" font="font:SmallestBoldSystemFont" color="0xE2E8F0FF" />
+            <Rectangle translation="[194, 892]" width="1532" height="8" color="0x1E293BFF" />
+            <Rectangle id="osdProgressFill" translation="[194, 892]" width="0" height="8" color="0x00A8FFFF" />
+            <Label id="osdDurLabel" translation="[1736, 882]" width="120" height="26" horizAlign="right" font="font:SmallestBoldSystemFont" color="0x94A3B8FF" />
+
+            <!-- Botoes de Controle -->
+            <Group id="osdButtons" translation="[64, 942]">
+                <Group id="btnPlayPause" translation="[0, 0]">
+                    <Poster id="btnPlayPauseBg" uri="pkg:/images/btn_normal.9.png" width="190" height="60" />
+                    <Label id="btnPlayPauseLbl" text="Pausar" width="190" height="60" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+                </Group>
+                <Group id="btnPrev" translation="[210, 0]">
+                    <Poster id="btnPrevBg" uri="pkg:/images/btn_normal.9.png" width="190" height="60" />
+                    <Label id="btnPrevLbl" text="Anterior" width="190" height="60" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+                </Group>
+                <Group id="btnNext" translation="[420, 0]">
+                    <Poster id="btnNextBg" uri="pkg:/images/btn_normal.9.png" width="190" height="60" />
+                    <Label id="btnNextLbl" text="Proximo" width="190" height="60" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+                </Group>
+                <Group id="btnAudio" translation="[630, 0]">
+                    <Poster id="btnAudioBg" uri="pkg:/images/btn_normal.9.png" width="190" height="60" />
+                    <Label text="Audio" width="190" height="60" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+                </Group>
+                <Group id="btnSub" translation="[840, 0]">
+                    <Poster id="btnSubBg" uri="pkg:/images/btn_normal.9.png" width="190" height="60" />
+                    <Label text="Legendas" width="190" height="60" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+                </Group>
+                <Group id="btnFav" translation="[1050, 0]">
+                    <Poster id="btnFavBg" uri="pkg:/images/btn_normal.9.png" width="210" height="60" />
+                    <Label id="btnFavLbl" text="Favoritar" width="210" height="60" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+                </Group>
+                <Group id="btnBack" translation="[1280, 0]">
+                    <Poster id="btnBackBg" uri="pkg:/images/btn_normal.9.png" width="170" height="60" />
+                    <Label text="Voltar" width="170" height="60" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+                </Group>
+            </Group>
+            <Label text="Dica: CIMA/BAIXO troca canal ao vivo • ESQUERDA/DIREITA avanca/retrocede VOD • * Opcoes" translation="[64, 1022]" width="1792" height="24" font="font:SmallestSystemFont" color="0x64748BFF" />
+        </Group>
+
+        <!-- Painel de Selecao de Audio / Legenda -->
+        <Group id="trackModal" translation="[410, 220]" visible="false">
+            <Poster uri="pkg:/images/panel_bg.9.png" width="1100" height="600" />
+            <Label id="trackModalTitle" text="Selecionar Faixa" translation="[36, 28]" width="1028" height="40" font="font:MediumBoldSystemFont" color="0x00A8FFFF" />
+            <MarkupList id="trackList" translation="[36, 86]" itemComponentName="ListOptionItem" itemSize="[1028, 78]" numRows="6" itemSpacing="[0, 8]" />
+        </Group>
+
+        <!-- Painel de Erro / Reconexao -->
+        <Group id="errorOverlay" translation="[360, 270]" visible="false">
+            <Poster uri="pkg:/images/panel_bg.9.png" width="1200" height="500" />
+            <Label id="errorTitle" text="Erro na Reproducao" translation="[48, 32]" width="1104" height="42" font="font:MediumBoldSystemFont" color="0xEF4444FF" />
+            <Label id="errorMsgLabel" text="" translation="[48, 86]" width="1104" height="280" wrap="true" numLines="9" font="font:SmallestSystemFont" color="0xE2E8F0FF" />
+            <Group id="errRetryBtn" translation="[330, 396]">
+                <Poster id="errRetryBg" uri="pkg:/images/btn_focus.9.png" width="240" height="62" />
+                <Label text="Reconectar" width="240" height="62" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+            </Group>
+            <Group id="errBackBtn" translation="[630, 396]">
+                <Poster id="errBackBg" uri="pkg:/images/btn_normal.9.png" width="240" height="62" />
+                <Label text="Voltar" width="240" height="62" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+            </Group>
+        </Group>
+
+        <Timer id="osdTimer" duration="5" repeat="false" />
+        <Timer id="progressTimer" duration="1" repeat="true" />
+        <Timer id="reconnectTimer" duration="3" repeat="false" />
+        <Timer id="candRetryTimer" duration="0.5" repeat="false" />
+    </children>
+
+    <script type="text/brightscript" uri="pkg:/source/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/source/NetworkManager.brs" />
+    <script type="text/brightscript" uri="pkg:/source/StorageManager.brs" />
+    <script type="text/brightscript" uri="pkg:/source/PlaybackManager.brs" />
+    <script type="text/brightscript" uri="pkg:/components/scenes/ChannelPlayerScene.brs" />
+</component>

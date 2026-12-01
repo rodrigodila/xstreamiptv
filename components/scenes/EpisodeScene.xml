@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="EpisodeScene" extends="Group">
+    <interface>
+        <field id="eventOutput" type="assocarray" />
+        <function name="onShow" />
+        <function name="onHide" />
+    </interface>
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x060B16FF" />
+
+        <!-- Banner Superior da Serie -->
+        <Poster id="backdropImg" width="1920" height="380" uri="pkg:/images/hero_banner.png" loadDisplayMode="scaleToZoom" opacity="0.35" />
+        <Rectangle width="1920" height="380" color="0x060B1699" />
+
+        <Poster id="coverImg" translation="[64, 48]" width="210" height="300" loadDisplayMode="scaleToZoom"
+            loadingBitmapUri="pkg:/images/placeholder_poster.png"
+            failedBitmapUri="pkg:/images/placeholder_poster.png" />
+
+        <Label id="seriesTitle" translation="[310, 46]" width="910" height="50" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <Label id="seriesMeta" translation="[310, 102]" width="910" height="30" font="font:SmallBoldSystemFont" color="0x38BDF8FF" />
+        <Label id="seriesPlot" translation="[310, 142]" width="910" height="150" wrap="true" numLines="5" font="font:SmallSystemFont" color="0xCBD5E1FF" />
+
+        <!-- Botoes Topo Direita -->
+        <Group id="btnSynopsis" translation="[1244, 56]">
+            <Poster id="btnSynopsisBg" uri="pkg:/images/btn_normal.9.png" width="212" height="58" />
+            <Label text="Ver Sinopse" width="212" height="58" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+        <Group id="btnFav" translation="[1472, 56]">
+            <Poster id="btnFavBg" uri="pkg:/images/btn_normal.9.png" width="204" height="58" />
+            <Label id="btnFavLbl" text="Favoritar" width="204" height="58" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+        <Group id="btnBack" translation="[1692, 56]">
+            <Poster id="btnBackBg" uri="pkg:/images/btn_normal.9.png" width="164" height="58" />
+            <Label text="Voltar" width="164" height="58" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+
+        <!-- Temporadas -->
+        <Poster uri="pkg:/images/panel_bg.9.png" translation="[64, 396]" width="380" height="600" />
+        <Label text="TEMPORADAS" translation="[88, 416]" width="332" height="32" font="font:SmallBoldSystemFont" color="0x00A8FFFF" />
+        <MarkupList id="seasonList" translation="[84, 460]" itemComponentName="CategoryItem" itemSize="[330, 58]" numRows="8" itemSpacing="[0, 8]" />
+
+        <!-- Episodios -->
+        <Poster uri="pkg:/images/panel_bg.9.png" translation="[464, 396]" width="1392" height="600" />
+        <Label id="epHeaderLbl" text="EPISODIOS" translation="[492, 416]" width="1330" height="32" font="font:SmallBoldSystemFont" color="0x00A8FFFF" />
+        <MarkupList id="episodeList" translation="[492, 460]" itemComponentName="EpisodeItem" itemSize="[1180, 96]" numRows="4" itemSpacing="[0, 10]" />
+        <Label id="emptyLbl" text="Carregando temporadas e episodios..." translation="[492, 620]" width="1330" height="44" horizAlign="center" font="font:SmallSystemFont" color="0x94A3B8FF" />
+
+        <!-- Sinopse do Episodio Selecionado -->
+        <Rectangle translation="[492, 882]" width="1336" height="2" color="0x1E293BFF" />
+        <Label id="epPlotHeader" text="SINOPSE DO EPISODIO" translation="[492, 892]" width="920" height="24" font="font:SmallestBoldSystemFont" color="0x00A8FFFF" />
+        <Label text="*: Sinopse Completa" translation="[1420, 892]" width="408" height="24" horizAlign="right" font="font:SmallestSystemFont" color="0x38BDF8FF" />
+        <Label id="epPlotLbl" text="" translation="[492, 918]" width="1336" height="66" wrap="true" numLines="2" font="font:SmallestSystemFont" color="0xE2E8F0FF" />
+
+        <Label text="SETAS: Navegar - OK: Assistir Episodio - *: Ver Sinopse Completa - VOLTAR: Series" translation="[64, 1022]" width="1792" height="28" font="font:SmallestSystemFont" color="0x64748BFF" />
+
+        <SynopsisModal id="synopsisModal" visible="false" />
+    </children>
+
+    <script type="text/brightscript" uri="pkg:/source/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/source/StorageManager.brs" />
+    <script type="text/brightscript" uri="pkg:/source/PlaybackManager.brs" />
+    <script type="text/brightscript" uri="pkg:/components/scenes/EpisodeScene.brs" />
+</component>

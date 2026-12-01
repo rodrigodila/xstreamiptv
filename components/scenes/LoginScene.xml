@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="LoginScene" extends="Group">
+    <interface>
+        <field id="eventOutput" type="assocarray" />
+        <function name="onShow" />
+        <function name="onHide" />
+    </interface>
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x060B16FF" />
+
+        <!-- Cabecalho -->
+        <Poster uri="pkg:/images/app_logo.png" translation="[64, 36]" width="260" height="58" loadDisplayMode="scaleToFit" />
+        <Label text="CONEXAO E LOGIN IPTV" translation="[350, 44]" width="700" height="44" font="font:LargeBoldSystemFont" color="0xF8FAFCFF" />
+        <Label id="subtitleLbl" text="Escolha Xtream Codes API ou Lista M3U / M3U8" translation="[350, 90]" width="900" height="28" font="font:SmallSystemFont" color="0x94A3B8FF" />
+
+        <!-- Abas de Login -->
+        <Group id="tabXtream" translation="[64, 150]">
+            <Poster id="tabXtreamBg" uri="pkg:/images/btn_focus.9.png" width="320" height="62" />
+            <Label text="XTREAM CODES API" width="320" height="62" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+        <Group id="tabM3u" translation="[404, 150]">
+            <Poster id="tabM3uBg" uri="pkg:/images/btn_normal.9.png" width="320" height="62" />
+            <Label text="LISTA M3U / M3U8" width="320" height="62" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+
+        <!-- Painel Formulario Esquerda -->
+        <Poster uri="pkg:/images/panel_bg.9.png" translation="[64, 236]" width="980" height="720" />
+
+        <!-- Campos Dinamicos (4 campos + botao conectar + botao limpar) -->
+        <Group id="field0" translation="[100, 274]">
+            <Poster id="field0Bg" uri="pkg:/images/card_bg.9.png" width="908" height="88" />
+            <Label id="field0Title" text="Nome da Conexao" translation="[24, 12]" width="860" height="24" font="font:SmallestBoldSystemFont" color="0x38BDF8FF" />
+            <Label id="field0Val" text="Minha Lista IPTV" translation="[24, 42]" width="860" height="32" font="font:SmallSystemFont" color="0xF8FAFCFF" />
+        </Group>
+
+        <Group id="field1" translation="[100, 380]">
+            <Poster id="field1Bg" uri="pkg:/images/card_bg.9.png" width="908" height="88" />
+            <Label id="field1Title" text="Endereco do Servidor (URL)" translation="[24, 12]" width="860" height="24" font="font:SmallestBoldSystemFont" color="0x38BDF8FF" />
+            <Label id="field1Val" text="http://servidor.exemplo.com:8080" translation="[24, 42]" width="860" height="32" font="font:SmallSystemFont" color="0x94A3B8FF" />
+        </Group>
+
+        <Group id="field2" translation="[100, 486]">
+            <Poster id="field2Bg" uri="pkg:/images/card_bg.9.png" width="908" height="88" />
+            <Label id="field2Title" text="Usuario" translation="[24, 12]" width="860" height="24" font="font:SmallestBoldSystemFont" color="0x38BDF8FF" />
+            <Label id="field2Val" text="Toque OK para digitar..." translation="[24, 42]" width="860" height="32" font="font:SmallSystemFont" color="0x94A3B8FF" />
+        </Group>
+
+        <Group id="field3" translation="[100, 592]">
+            <Poster id="field3Bg" uri="pkg:/images/card_bg.9.png" width="908" height="88" />
+            <Label id="field3Title" text="Senha" translation="[24, 12]" width="860" height="24" font="font:SmallestBoldSystemFont" color="0x38BDF8FF" />
+            <Label id="field3Val" text="Toque OK para digitar..." translation="[24, 42]" width="860" height="32" font="font:SmallSystemFont" color="0x94A3B8FF" />
+        </Group>
+
+        <Label id="statusLabel" text="" translation="[100, 704]" width="908" height="58" wrap="true" numLines="2" font="font:SmallSystemFont" color="0xF59E0BFF" />
+
+        <Group id="btnConnect" translation="[100, 786]">
+            <Poster id="btnConnectBg" uri="pkg:/images/btn_normal.9.png" width="440" height="72" />
+            <Label text="CONECTAR E CARREGAR LISTA" width="440" height="72" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+
+        <Group id="btnClear" translation="[568, 786]">
+            <Poster id="btnClearBg" uri="pkg:/images/btn_normal.9.png" width="220" height="72" />
+            <Label text="LIMPAR" width="220" height="72" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+
+        <Group id="btnCancel" translation="[808, 786]">
+            <Poster id="btnCancelBg" uri="pkg:/images/btn_normal.9.png" width="200" height="72" />
+            <Label text="VOLTAR" width="200" height="72" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+
+        <!-- Painel Direita: Conexoes Salvas -->
+        <Poster uri="pkg:/images/panel_bg.9.png" translation="[1076, 150]" width="780" height="806" />
+        <Label text="CONEXOES SALVAS" translation="[1112, 178]" width="708" height="36" font="font:MediumBoldSystemFont" color="0x00A8FFFF" />
+        <Label text="Selecione uma conta salva para entrar rapidamente" translation="[1112, 218]" width="708" height="26" font="font:SmallestSystemFont" color="0x94A3B8FF" />
+        <MarkupList id="savedList" translation="[1112, 264]" itemComponentName="ListOptionItem" itemSize="[708, 78]" numRows="7" itemSpacing="[0, 12]" />
+        <Label id="emptySavedLbl" text="Nenhuma conexao salva ainda." translation="[1112, 460]" width="708" height="40" horizAlign="center" font="font:SmallSystemFont" color="0x64748BFF" visible="false" />
+
+        <Label text="Navegacao: SETAS movem • OK edita campo/conecta • DIREITA vai para conexoes salvas • VOLTAR retorna" translation="[64, 996]" width="1792" height="28" font="font:SmallestSystemFont" color="0x64748BFF" />
+
+        <!-- Overlay de Carregamento -->
+        <Group id="loadingOverlay" visible="false">
+            <Rectangle width="1920" height="1080" color="0x060B16CC" />
+            <Poster uri="pkg:/images/panel_bg.9.png" translation="[660, 400]" width="600" height="240" />
+            <BusySpinner translation="[928, 436]" />
+            <Label id="loadingMsg" text="Conectando..." translation="[690, 540]" width="540" height="64" horizAlign="center" wrap="true" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+    </children>
+
+    <script type="text/brightscript" uri="pkg:/source/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/source/NetworkManager.brs" />
+    <script type="text/brightscript" uri="pkg:/source/StorageManager.brs" />
+    <script type="text/brightscript" uri="pkg:/components/scenes/LoginScene.brs" />
+</component>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="SettingsScene" extends="Group">
+    <interface>
+        <field id="eventOutput" type="assocarray" />
+        <function name="onShow" />
+        <function name="onHide" />
+    </interface>
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x060B16FF" />
+
+        <Rectangle width="1920" height="92" color="0x0B1324FF" />
+        <Poster uri="pkg:/images/icon_settings.png" translation="[48, 28]" width="36" height="36" />
+        <Label text="CONFIGURACOES" translation="[98, 24]" width="460" height="44" font="font:LargeBoldSystemFont" color="0xF8FAFCFF" />
+        <Label id="statusLbl" translation="[570, 32]" width="1060" height="30" font="font:SmallSystemFont" color="0x38BDF8FF" />
+
+        <Group id="btnBack" translation="[1680, 18]">
+            <Poster id="btnBackBg" uri="pkg:/images/btn_normal.9.png" width="192" height="56" />
+            <Label text="Voltar" width="192" height="56" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+
+        <!-- Painel Esquerda: Sistema e Player -->
+        <Poster uri="pkg:/images/panel_bg.9.png" translation="[48, 118]" width="1148" height="880" />
+        <Label text="PLAYER, DADOS E SISTEMA" translation="[80, 140]" width="1080" height="34" font="font:MediumBoldSystemFont" color="0x00A8FFFF" />
+        <MarkupList id="settingsList" translation="[72, 188]" itemComponentName="ListOptionItem" itemSize="[1100, 78]" numRows="9" itemSpacing="[0, 8]" />
+
+        <!-- Painel Direita: Conexoes IPTV -->
+        <Poster uri="pkg:/images/panel_bg.9.png" translation="[1216, 118]" width="656" height="880" />
+        <Label text="CONEXOES IPTV SALVAS" translation="[1248, 140]" width="592" height="34" font="font:MediumBoldSystemFont" color="0x00A8FFFF" />
+        <Label text="Pressione OK em uma conexao para ativar, editar ou excluir" translation="[1248, 178]" width="592" height="24" font="font:SmallestSystemFont" color="0x94A3B8FF" />
+        <MarkupList id="connList" translation="[1240, 218]" itemComponentName="ListOptionItem" itemSize="[608, 78]" numRows="8" itemSpacing="[0, 10]" />
+        <Label id="emptyConnLbl" text="Nenhuma conexao salva." translation="[1248, 480]" width="592" height="40" horizAlign="center" font="font:SmallSystemFont" color="0x64748BFF" visible="false" />
+
+        <Label text="SETAS: Navegar • OK: Alterar / Selecionar • DIREITA: Gerenciar Conexoes • VOLTAR: Menu" translation="[48, 1024]" width="1824" height="28" font="font:SmallestSystemFont" color="0x64748BFF" />
+
+        <!-- Overlay de Sincronizacao -->
+        <Group id="loadingOverlay" visible="false">
+            <Rectangle width="1920" height="1080" color="0x060B16CC" />
+            <Poster uri="pkg:/images/panel_bg.9.png" translation="[660, 410]" width="600" height="220" />
+            <BusySpinner translation="[928, 444]" />
+            <Label id="loadingMsg" text="Atualizando..." translation="[690, 540]" width="540" height="60" horizAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+    </children>
+
+    <script type="text/brightscript" uri="pkg:/source/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/source/NetworkManager.brs" />
+    <script type="text/brightscript" uri="pkg:/source/StorageManager.brs" />
+    <script type="text/brightscript" uri="pkg:/components/scenes/SettingsScene.brs" />
+</component>

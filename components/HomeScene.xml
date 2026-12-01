@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="HomeScene" extends="Scene">
+    <interface>
+        <function name="onAppShown" />
+    </interface>
+    <children>
+        <!-- Fundo Escuro Premium -->
+        <Rectangle width="1920" height="1080" color="0x060B16FF" />
+        <Group id="sceneFocusGuard" focusable="true" />
+
+        <!-- Dashboard Principal -->
+        <Group id="homeDashboard">
+                <Group id="homeFocusTarget" focusable="true" />
+                <!-- Barra Lateral Esquerda -->
+                <Rectangle width="430" height="1080" color="0x0B1324FF" />
+                <Rectangle translation="[428, 0]" width="2" height="1080" color="0x1E293BFF" />
+
+                <!-- Logo do Aplicativo -->
+                <Poster uri="pkg:/images/app_logo.png" translation="[32, 32]" width="320" height="72" loadDisplayMode="scaleToFit" />
+
+                <!-- Menu Lateral (9 itens gerenciados diretamente para foco deterministico) -->
+                <Group id="sidebarMenu" translation="[24, 136]">
+                    <MenuItem id="menuRow0" translation="[0, 0]" />
+                    <MenuItem id="menuRow1" translation="[0, 78]" />
+                    <MenuItem id="menuRow2" translation="[0, 156]" />
+                    <MenuItem id="menuRow3" translation="[0, 234]" />
+                    <MenuItem id="menuRow4" translation="[0, 312]" />
+                    <MenuItem id="menuRow5" translation="[0, 390]" />
+                    <MenuItem id="menuRow6" translation="[0, 468]" />
+                    <MenuItem id="menuRow7" translation="[0, 546]" />
+                    <MenuItem id="menuRow8" translation="[0, 624]" />
+                </Group>
+
+            <!-- Rodape da Sidebar -->
+            <Label text="v1.0.0 • Roku OS" translation="[32, 1018]" width="366" height="28" font="font:SmallestSystemFont" color="0x64748BFF" />
+
+            <!-- Area Principal Direita -->
+            <!-- Cabecalho: Status da Conexao + Data e Horario -->
+            <Poster uri="pkg:/images/panel_bg.9.png" translation="[466, 28]" width="1406" height="92" />
+            <Rectangle id="connDot" translation="[494, 65]" width="16" height="16" color="0xEF4444FF" />
+            <Label id="connTitleLbl" text="Sem conexao ativa" translation="[524, 42]" width="620" height="32" font="font:SmallBoldSystemFont" color="0xF8FAFCFF" />
+            <Label id="connSubLbl" text="Acesse Login ou Configuracoes para conectar sua lista" translation="[524, 74]" width="680" height="24" font="font:SmallestSystemFont" color="0x94A3B8FF" />
+
+            <Group id="btnLoginQuick" translation="[1212, 46]">
+                <Poster id="btnLoginQuickBg" uri="pkg:/images/btn_normal.9.png" width="224" height="54" />
+                <Label id="btnLoginQuickLbl" text="Conectar Lista" width="224" height="54" horizAlign="center" vertAlign="center" font="font:SmallestBoldSystemFont" color="0xFFFFFFFF" />
+            </Group>
+
+            <Label id="dateTimeLbl" text="--/--/---- - --:--" translation="[1456, 56]" width="388" height="34" horizAlign="right" font="font:SmallBoldSystemFont" color="0x38BDF8FF" />
+
+            <!-- Banner Principal Personalizavel -->
+            <Group translation="[466, 144]">
+                <Poster id="heroBanner" uri="pkg:/images/hero_banner.png" width="1406" height="330" loadDisplayMode="scaleToZoom"
+                    loadingBitmapUri="pkg:/images/hero_banner.png"
+                    failedBitmapUri="pkg:/images/hero_banner.png" />
+                <Rectangle width="1406" height="330" color="0x060B1666" />
+                <Poster uri="pkg:/images/card_bg.9.png" width="1406" height="330" opacity="0.18" />
+                <Label text="BEM-VINDO AO XSTREAM IPTV" translation="[48, 48]" width="900" height="34" font="font:SmallBoldSystemFont" color="0x00A8FFFF" />
+                <Label id="heroHeadline" text="Sua Central de Entretenimento em Alta Definicao" translation="[48, 92]" width="1020" height="56" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+                <Label id="heroDesc" text="TV ao Vivo, Filmes, Series e Guia de Programacao EPG com navegacao fluida pelo controle Roku." translation="[48, 162]" width="920" height="64" wrap="true" numLines="2" font="font:SmallSystemFont" color="0xE2E8F0FF" />
+                <Label id="heroStats" text="" translation="[48, 246]" width="1100" height="34" font="font:SmallBoldSystemFont" color="0x38BDF8FF" />
+            </Group>
+
+            <!-- Atalhos Principais: TV ao Vivo, Filmes e Series -->
+            <Label text="ACESSO RAPIDO" translation="[466, 502]" width="500" height="32" font="font:SmallBoldSystemFont" color="0x94A3B8FF" />
+
+            <Group id="cardLive" translation="[466, 546]">
+                <Poster uri="pkg:/images/card_bg.9.png" width="448" height="240" />
+                <Poster id="cardLiveFocus" uri="pkg:/images/card_focus.9.png" width="448" height="240" visible="false" />
+                <Poster uri="pkg:/images/icon_live.png" translation="[34, 34]" width="56" height="56" />
+                <Label text="TV AO VIVO" translation="[34, 114]" width="380" height="40" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
+                <Label id="cardLiveCount" text="0 canais" translation="[34, 162]" width="380" height="30" font="font:SmallSystemFont" color="0x38BDF8FF" />
+                <Label text="Canais e Guia EPG" translation="[34, 194]" width="380" height="24" font="font:SmallestSystemFont" color="0x94A3B8FF" />
+            </Group>
+
+            <Group id="cardMovies" translation="[945, 546]">
+                <Poster uri="pkg:/images/card_bg.9.png" width="448" height="240" />
+                <Poster id="cardMoviesFocus" uri="pkg:/images/card_focus.9.png" width="448" height="240" visible="false" />
+                <Poster uri="pkg:/images/icon_movies.png" translation="[34, 34]" width="56" height="56" />
+                <Label text="FILMES (VOD)" translation="[34, 114]" width="380" height="40" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
+                <Label id="cardMoviesCount" text="0 filmes" translation="[34, 162]" width="380" height="30" font="font:SmallSystemFont" color="0x38BDF8FF" />
+                <Label text="Catalogo sob demanda" translation="[34, 194]" width="380" height="24" font="font:SmallestSystemFont" color="0x94A3B8FF" />
+            </Group>
+
+            <Group id="cardSeries" translation="[1424, 546]">
+                <Poster uri="pkg:/images/card_bg.9.png" width="448" height="240" />
+                <Poster id="cardSeriesFocus" uri="pkg:/images/card_focus.9.png" width="448" height="240" visible="false" />
+                <Poster uri="pkg:/images/icon_series.png" translation="[34, 34]" width="56" height="56" />
+                <Label text="SERIES" translation="[34, 114]" width="380" height="40" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
+                <Label id="cardSeriesCount" text="0 series" translation="[34, 162]" width="380" height="30" font="font:SmallSystemFont" color="0x38BDF8FF" />
+                <Label text="Temporadas e episodios" translation="[34, 194]" width="380" height="24" font="font:SmallestSystemFont" color="0x94A3B8FF" />
+            </Group>
+
+            <!-- Card Ultimo Canal Assistido -->
+            <Label text="ULTIMO CANAL ASSISTIDO" translation="[466, 814]" width="500" height="30" font="font:SmallBoldSystemFont" color="0x94A3B8FF" />
+            <Group id="cardLastChannel" translation="[466, 854]">
+                <Poster uri="pkg:/images/card_bg.9.png" width="1406" height="140" />
+                <Poster id="cardLastFocus" uri="pkg:/images/card_focus.9.png" width="1406" height="140" visible="false" />
+                <Poster id="lastChLogo" translation="[28, 22]" width="150" height="96" loadDisplayMode="scaleToFit"
+                    loadingBitmapUri="pkg:/images/placeholder_channel.png"
+                    failedBitmapUri="pkg:/images/placeholder_channel.png" />
+                <Label id="lastChTitle" text="Nenhum canal assistido recentemente" translation="[206, 30]" width="920" height="38" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
+                <Label id="lastChSub" text="Selecione TV ao Vivo para iniciar a reproducao" translation="[206, 76]" width="920" height="28" font="font:SmallSystemFont" color="0x94A3B8FF" />
+                <Poster uri="pkg:/images/btn_focus.9.png" translation="[1150, 42]" width="224" height="56" />
+                <Label id="lastChBtnLbl" text="ASSISTIR" translation="[1150, 42]" width="224" height="56" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+            </Group>
+
+            <Label text="SETAS: Navegar • OK: Abrir • DIREITA: Atalhos • VOLTAR: Sair" translation="[466, 1018]" width="1406" height="28" font="font:SmallestSystemFont" color="0x64748BFF" />
+            </Group>
+
+        <!-- Overlay de Sincronizacao Inicial (sobre Dashboard Principal) -->
+        <Group id="loadingOverlay" visible="false">
+            <Rectangle width="1920" height="1080" color="0x060B16CC" />
+            <Poster uri="pkg:/images/panel_bg.9.png" translation="[660, 410]" width="600" height="220" />
+            <BusySpinner translation="[928, 444]" />
+            <Label id="loadingMsg" text="Sincronizando lista IPTV..." translation="[690, 540]" width="540" height="60" horizAlign="center" wrap="true" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+
+        <!-- Telas Filhas Pre-declaradas (sempre no scene graph, apenas visible alterna) -->
+        <LoginScene          id="scr_LoginScene"         visible="false" />
+        <LiveTVScene         id="scr_LiveTVScene"        visible="false" />
+        <ChannelPlayerScene  id="scr_ChannelPlayerScene" visible="false" />
+        <MoviesScene         id="scr_MoviesScene"        visible="false" />
+        <SeriesScene         id="scr_SeriesScene"        visible="false" />
+        <MediaDetailScene    id="scr_MediaDetailScene"   visible="false" />
+        <EpisodeScene        id="scr_EpisodeScene"       visible="false" />
+        <EPGScene            id="scr_EPGScene"           visible="false" />
+        <FavoritesScene      id="scr_FavoritesScene"     visible="false" />
+        <RecentScene         id="scr_RecentScene"        visible="false" />
+        <SearchScene         id="scr_SearchScene"        visible="false" />
+        <SettingsScene       id="scr_SettingsScene"      visible="false" />
+        <ProfileScene        id="scr_ProfileScene"       visible="false" />
+
+        <Timer id="clockTimer" duration="5" repeat="true" />
+        <Timer id="focusTimer" duration="0.2" repeat="false" />
+        <Timer id="postPushFocusTimer" duration="0.05" repeat="false" />
+
+        <!-- Painel de Debug em Tempo Real (toggle com * na Home) -->
+        <Group id="debugPanel" translation="[40, 774]" visible="false">
+            <Rectangle width="1840" height="268" color="0x000000D8" />
+            <Rectangle width="1840" height="2" color="0x00A8FFFF" />
+            <Label text="DEBUG LOG (* na Home oculta/exibe - telnet porta 8085)" translation="[16, 8]" width="1808" height="26" font="font:SmallestBoldSystemFont" color="0x00E5FFFF" />
+            <Label id="debugLogLbl" text="Aguardando eventos..." translation="[16, 38]" width="1808" height="218" wrap="true" numLines="9" font="font:SmallestSystemFont" color="0x22C55EFF" />
+        </Group>
+    </children>
+
+    <script type="text/brightscript" uri="pkg:/source/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/source/NetworkManager.brs" />
+    <script type="text/brightscript" uri="pkg:/source/StorageManager.brs" />
+    <script type="text/brightscript" uri="pkg:/components/HomeScene.brs" />
+</component>

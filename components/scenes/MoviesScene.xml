@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MoviesScene" extends="Group">
+    <interface>
+        <field id="eventOutput" type="assocarray" />
+        <function name="onShow" />
+        <function name="onHide" />
+    </interface>
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x060B16FF" />
+
+        <!-- Barra Superior -->
+        <Rectangle width="1920" height="92" color="0x0B1324FF" />
+        <Poster uri="pkg:/images/icon_movies.png" translation="[48, 28]" width="36" height="36" />
+        <Label text="FILMES (VOD)" translation="[98, 24]" width="380" height="44" font="font:LargeBoldSystemFont" color="0xF8FAFCFF" />
+        <Label id="gridTitle" translation="[490, 32]" width="940" height="30" font="font:SmallSystemFont" color="0x94A3B8FF" />
+
+        <Group id="btnSearch" translation="[1460, 18]">
+            <Poster id="btnSearchBg" uri="pkg:/images/btn_normal.9.png" width="200" height="56" />
+            <Label text="Pesquisar" width="200" height="56" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+        <Group id="btnBack" translation="[1680, 18]">
+            <Poster id="btnBackBg" uri="pkg:/images/btn_normal.9.png" width="192" height="56" />
+            <Label text="Voltar" width="192" height="56" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+
+        <!-- Coluna Categorias -->
+        <Poster uri="pkg:/images/panel_bg.9.png" translation="[36, 112]" width="360" height="890" />
+        <Label text="CATEGORIAS" translation="[56, 130]" width="320" height="32" font="font:SmallBoldSystemFont" color="0x00A8FFFF" />
+        <MarkupList id="categoryList" translation="[51, 174]" itemComponentName="CategoryItem" itemSize="[330, 58]" numRows="12" itemSpacing="[0, 8]" />
+
+        <!-- Grade de Posteres -->
+        <Poster uri="pkg:/images/panel_bg.9.png" translation="[416, 112]" width="1468" height="890" />
+        <MarkupGrid id="movieGrid" translation="[448, 140]" itemComponentName="PosterCard"
+            itemSize="[230, 330]" numColumns="5" numRows="2" itemSpacing="[52, 36]" vertFocusAnimationStyle="floatingFocus" />
+        <Label id="emptyLbl" text="Nenhum filme encontrado." translation="[448, 480]" width="1400" height="60" horizAlign="center" font="font:MediumSystemFont" color="0x64748BFF" visible="false" />
+
+        <!-- Barra de Preview / Sinopse na Grade -->
+        <Rectangle translation="[448, 842]" width="1404" height="2" color="0x1E293BFF" />
+        <Label id="previewTitle" text="" translation="[448, 852]" width="960" height="30" font="font:SmallBoldSystemFont" color="0xF8FAFCFF" />
+        <Label id="previewHint" text="OK: Detalhes e Sinopse - *: Favoritar" translation="[1420, 854]" width="432" height="24" horizAlign="right" font="font:SmallestSystemFont" color="0x38BDF8FF" />
+        <Label id="previewPlot" text="Selecione um filme e pressione OK para ver a sinopse completa." translation="[448, 886]" width="1404" height="100" wrap="true" numLines="3" font="font:SmallestSystemFont" color="0xCBD5E1FF" />
+
+        <Label id="footerLbl" text="SETAS: Navegar - OK: Detalhes e Sinopse - *: Favoritar - VOLTAR: Menu" translation="[48, 1024]" width="1824" height="28" font="font:SmallestSystemFont" color="0x64748BFF" />
+
+        <!-- Modal de Detalhes do Filme -->
+        <Group id="detailModal" visible="false">
+            <Rectangle width="1920" height="1080" color="0x040812DF" />
+            <Poster uri="pkg:/images/panel_bg.9.png" translation="[210, 140]" width="1500" height="800" />
+
+            <Poster id="detPoster" translation="[266, 196]" width="340" height="510" loadDisplayMode="scaleToZoom"
+                loadingBitmapUri="pkg:/images/placeholder_poster.png"
+                failedBitmapUri="pkg:/images/placeholder_poster.png" />
+
+            <Label id="detTitle" translation="[646, 188]" width="1010" height="52" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+            <Label id="detMeta" translation="[646, 246]" width="1010" height="30" font="font:SmallBoldSystemFont" color="0x38BDF8FF" />
+            <Label id="detGenre" translation="[646, 282]" width="1010" height="28" font="font:SmallSystemFont" color="0x94A3B8FF" />
+            <Label id="detCredits" translation="[646, 314]" width="1010" height="26" font="font:SmallestSystemFont" color="0x94A3B8FF" />
+
+            <Label text="SINOPSE" translation="[646, 358]" width="1010" height="28" font="font:SmallestBoldSystemFont" color="0x00A8FFFF" />
+            <Label id="detPlot" translation="[646, 390]" width="1010" height="280" wrap="true" numLines="8" font="font:SmallSystemFont" color="0xE2E8F0FF" />
+            <Label id="detLoading" text="Carregando detalhes do servidor..." translation="[646, 678]" width="600" height="28" font="font:SmallestSystemFont" color="0x94A3B8FF" visible="false" />
+
+            <Group id="detBtnPlay" translation="[646, 732]">
+                <Poster id="detBtnPlayBg" uri="pkg:/images/btn_focus.9.png" width="270" height="64" />
+                <Label id="detBtnPlayLbl" text="ASSISTIR FILME" width="270" height="64" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+            </Group>
+            <Group id="detBtnPlot" translation="[930, 732]">
+                <Poster id="detBtnPlotBg" uri="pkg:/images/btn_normal.9.png" width="240" height="64" />
+                <Label text="VER SINOPSE" width="240" height="64" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+            </Group>
+            <Group id="detBtnFav" translation="[1184, 732]">
+                <Poster id="detBtnFavBg" uri="pkg:/images/btn_normal.9.png" width="240" height="64" />
+                <Label id="detBtnFavLbl" text="FAVORITAR" width="240" height="64" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+            </Group>
+            <Group id="detBtnClose" translation="[1438, 732]">
+                <Poster id="detBtnCloseBg" uri="pkg:/images/btn_normal.9.png" width="190" height="64" />
+                <Label text="FECHAR" width="190" height="64" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+            </Group>
+        </Group>
+
+        <SynopsisModal id="synopsisModal" visible="false" />
+    </children>
+
+    <script type="text/brightscript" uri="pkg:/source/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/source/StorageManager.brs" />
+    <script type="text/brightscript" uri="pkg:/source/PlaybackManager.brs" />
+    <script type="text/brightscript" uri="pkg:/components/scenes/MoviesScene.brs" />
+</component>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ChannelItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onContentChange" />
+        <field id="focusPercent" type="float" onChange="onFocusChange" />
+        <field id="listHasFocus" type="boolean" onChange="onFocusChange" />
+    </interface>
+    <children>
+        <Poster id="bg" uri="pkg:/images/card_bg.9.png" width="600" height="84" opacity="0.7" />
+        <Poster id="focusBorder" uri="pkg:/images/card_focus.9.png" width="600" height="84" visible="false" />
+        <Rectangle id="playingBar" width="5" height="60" translation="[6, 12]" color="0x00A8FFFF" visible="false" />
+        <Label id="numLabel" translation="[16, 28]" width="52" height="28" font="font:SmallBoldSystemFont" color="0x00A8FFFF" />
+        <Poster id="logo" translation="[72, 12]" width="96" height="60" loadDisplayMode="scaleToFit"
+            loadingBitmapUri="pkg:/images/placeholder_channel.png"
+            failedBitmapUri="pkg:/images/placeholder_channel.png" />
+        <Label id="titleLabel" translation="[182, 14]" width="365" height="28" font="font:SmallBoldSystemFont" color="0xF8FAFCFF" />
+        <Label id="epgLabel" translation="[182, 46]" width="365" height="24" font="font:SmallestSystemFont" color="0x94A3B8FF" />
+        <Poster id="favIcon" translation="[556, 28]" width="26" height="26" uri="pkg:/images/icon_star_filled.png" visible="false" />
+    </children>
+    <script type="text/brightscript" uri="pkg:/components/widgets/ChannelItem.brs" />
+</component>

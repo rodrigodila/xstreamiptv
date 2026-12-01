@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="CatalogTask" extends="Task">
+    <interface>
+        <field id="action" type="string" />
+        <field id="connectionId" type="string" />
+        <field id="mediaType" type="string" />
+        <field id="categoryId" type="string" />
+        <field id="query" type="string" />
+        <field id="page" type="integer" value="0" />
+        <field id="pageSize" type="integer" value="60" />
+        <field id="settings" type="assocarray" />
+        <field id="result" type="assocarray" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/source/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/source/StorageManager.brs" />
+    <script type="text/brightscript" uri="pkg:/source/XMLTVParser.brs" />
+    <script type="text/brightscript" uri="pkg:/components/tasks/CatalogTask.brs" />
+</component>

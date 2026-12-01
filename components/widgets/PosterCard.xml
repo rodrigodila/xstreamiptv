@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="PosterCard" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onContentChange" />
+        <field id="focusPercent" type="float" onChange="onFocusChange" />
+        <field id="gridHasFocus" type="boolean" onChange="onFocusChange" />
+    </interface>
+    <children>
+        <Group id="cardRoot" scaleRotateCenter="[115, 165]">
+            <Poster id="bg" uri="pkg:/images/card_bg.9.png" width="230" height="330" />
+            <Poster id="posterImg" translation="[8, 8]" width="214" height="264" loadDisplayMode="scaleToZoom"
+                loadingBitmapUri="pkg:/images/placeholder_poster.png"
+                failedBitmapUri="pkg:/images/placeholder_poster.png" />
+            <Rectangle id="ratingBg" translation="[16, 16]" width="62" height="26" color="0x060B16CC" visible="false" />
+            <Label id="ratingLabel" translation="[16, 18]" width="62" height="24" horizAlign="center" font="font:SmallestBoldSystemFont" color="0xFACC15FF" visible="false" />
+            <Poster id="favIcon" translation="[190, 16]" width="24" height="24" uri="pkg:/images/icon_star_filled.png" visible="false" />
+            <Label id="titleLabel" translation="[10, 280]" width="210" height="42" numLines="2" wrap="true" font="font:SmallestBoldSystemFont" color="0xE2E8F0FF" />
+            <Poster id="focusBorder" uri="pkg:/images/card_focus.9.png" width="230" height="330" visible="false" />
+        </Group>
+    </children>
+    <script type="text/brightscript" uri="pkg:/components/widgets/PosterCard.brs" />
+</component>

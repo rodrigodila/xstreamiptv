@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ListOptionItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onContentChange" />
+        <field id="focusPercent" type="float" onChange="onFocusChange" />
+        <field id="listHasFocus" type="boolean" onChange="onFocusChange" />
+    </interface>
+    <children>
+        <Poster id="bg" uri="pkg:/images/card_bg.9.png" width="1100" height="78" opacity="0.75" />
+        <Poster id="focusBorder" uri="pkg:/images/card_focus.9.png" width="1100" height="78" visible="false" />
+        <Rectangle id="activeBar" width="5" height="50" translation="[6, 14]" color="0x22C55EFF" visible="false" />
+        <Label id="titleLabel" translation="[24, 14]" width="760" height="28" font="font:SmallBoldSystemFont" color="0xF8FAFCFF" />
+        <Label id="subLabel" translation="[24, 44]" width="760" height="22" font="font:SmallestSystemFont" color="0x94A3B8FF" />
+        <Label id="rightLabel" translation="[790, 24]" width="286" height="28" horizAlign="right" font="font:SmallBoldSystemFont" color="0x00A8FFFF" />
+    </children>
+    <script type="text/brightscript" uri="pkg:/components/widgets/ListOptionItem.brs" />
+</component>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="EpisodeItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onContentChange" />
+        <field id="focusPercent" type="float" onChange="onFocusChange" />
+        <field id="listHasFocus" type="boolean" onChange="onFocusChange" />
+    </interface>
+    <children>
+        <Poster id="bg" uri="pkg:/images/card_bg.9.png" width="1180" height="96" opacity="0.85" />
+        <Poster id="focusBorder" uri="pkg:/images/card_focus.9.png" width="1180" height="96" visible="false" />
+        <Poster id="thumb" translation="[14, 12]" width="128" height="72" loadDisplayMode="scaleToZoom"
+            loadingBitmapUri="pkg:/images/placeholder_poster.png"
+            failedBitmapUri="pkg:/images/placeholder_poster.png" />
+        <Label id="numLabel" translation="[160, 14]" width="130" height="24" font="font:SmallestBoldSystemFont" color="0x00A8FFFF" />
+        <Label id="titleLabel" translation="[160, 38]" width="840" height="28" font="font:SmallBoldSystemFont" color="0xF8FAFCFF" />
+        <Label id="durLabel" translation="[1010, 34]" width="146" height="28" horizAlign="right" font="font:SmallestSystemFont" color="0x94A3B8FF" />
+        <Label id="statusLabel" translation="[160, 68]" width="840" height="20" font="font:SmallestSystemFont" color="0x22C55EFF" />
+    </children>
+    <script type="text/brightscript" uri="pkg:/components/widgets/EpisodeItem.brs" />
+</component>

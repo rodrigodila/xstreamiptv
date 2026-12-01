@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="EPGRowItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onContentChange" />
+        <field id="focusPercent" type="float" onChange="onFocusChange" />
+        <field id="listHasFocus" type="boolean" onChange="onFocusChange" />
+    </interface>
+    <children>
+        <Poster id="bg" uri="pkg:/images/card_bg.9.png" width="1740" height="104" opacity="0.8" />
+        <Poster id="focusBorder" uri="pkg:/images/card_focus.9.png" width="1740" height="104" visible="false" />
+        <Poster id="logo" translation="[18, 18]" width="110" height="68" loadDisplayMode="scaleToFit"
+            loadingBitmapUri="pkg:/images/placeholder_channel.png"
+            failedBitmapUri="pkg:/images/placeholder_channel.png" />
+        <Label id="chNameLabel" translation="[144, 20]" width="280" height="32" font="font:SmallBoldSystemFont" color="0xF8FAFCFF" />
+        <Label id="chNumLabel" translation="[144, 54]" width="280" height="24" font="font:SmallestSystemFont" color="0x00A8FFFF" />
+
+        <!-- Programa Atual -->
+        <Rectangle translation="[440, 14]" width="630" height="76" color="0x15233DFF" />
+        <Label id="nowTimeLabel" translation="[456, 20]" width="180" height="22" font="font:SmallestBoldSystemFont" color="0x38BDF8FF" />
+        <Label id="nowTitleLabel" translation="[456, 44]" width="596" height="28" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        <Rectangle translation="[456, 78]" width="596" height="6" color="0x1E293BFF" />
+        <Rectangle id="progressBar" translation="[456, 78]" width="0" height="6" color="0x00A8FFFF" />
+
+        <!-- Proximo Programa -->
+        <Rectangle translation="[1090, 14]" width="626" height="76" color="0x0F192DFF" />
+        <Label id="nextTimeLabel" translation="[1106, 20]" width="240" height="22" font="font:SmallestSystemFont" color="0x94A3B8FF" />
+        <Label id="nextTitleLabel" translation="[1106, 46]" width="594" height="28" font="font:SmallSystemFont" color="0xCBD5E1FF" />
+    </children>
+    <script type="text/brightscript" uri="pkg:/components/widgets/EPGRowItem.brs" />
+</component>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="SynopsisModal" extends="Group">
+    <interface>
+        <field id="closed" type="boolean" alwaysNotify="true" />
+        <function name="openModal" />
+    </interface>
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x040812EA" />
+        <Poster uri="pkg:/images/panel_bg.9.png" translation="[260, 140]" width="1400" height="800" />
+
+        <Label text="SINOPSE COMPLETA" translation="[316, 178]" width="1288" height="28" font="font:SmallestBoldSystemFont" color="0x00A8FFFF" />
+        <Label id="titleLbl" text="" translation="[316, 210]" width="1288" height="46" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <Label id="metaLbl" text="" translation="[316, 260]" width="1288" height="30" font="font:SmallBoldSystemFont" color="0x38BDF8FF" />
+        <Rectangle translation="[316, 302]" width="1288" height="2" color="0x1E293BFF" />
+
+        <ScrollableText id="bodyScroll" translation="[316, 322]" width="1288" height="468"
+            font="font:SmallSystemFont" color="0xE2E8F0FF" text="" />
+
+        <Group id="btnClose" translation="[840, 822]">
+            <Poster uri="pkg:/images/btn_focus.9.png" width="240" height="64" />
+            <Label text="FECHAR" width="240" height="64" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+
+        <Label text="SETAS CIMA / BAIXO: Rolar texto  -  OK ou VOLTAR: Fechar" translation="[316, 898]" width="1288" height="26" horizAlign="center" font="font:SmallestSystemFont" color="0x94A3B8FF" />
+    </children>
+
+    <script type="text/brightscript" uri="pkg:/components/widgets/SynopsisModal.brs" />
+</component>

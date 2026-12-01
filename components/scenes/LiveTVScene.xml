@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="LiveTVScene" extends="Group">
+    <interface>
+        <field id="eventOutput" type="assocarray" />
+        <function name="onShow" />
+        <function name="onHide" />
+    </interface>
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x060B16FF" />
+
+        <!-- Barra Superior -->
+        <Rectangle width="1920" height="92" color="0x0B1324FF" />
+        <Poster uri="pkg:/images/icon_live.png" translation="[48, 28]" width="36" height="36" />
+        <Label text="TV AO VIVO" translation="[98, 24]" width="340" height="44" font="font:LargeBoldSystemFont" color="0xF8FAFCFF" />
+        <Label id="headerInfo" translation="[450, 32]" width="760" height="30" font="font:SmallSystemFont" color="0x94A3B8FF" />
+
+        <!-- Botoes de Acao no Topo -->
+        <Group id="btnSearch" translation="[1240, 18]">
+            <Poster id="btnSearchBg" uri="pkg:/images/btn_normal.9.png" width="200" height="56" />
+            <Label text="Buscar" width="200" height="56" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+        <Group id="btnToggleHidden" translation="[1456, 18]">
+            <Poster id="btnToggleHiddenBg" uri="pkg:/images/btn_normal.9.png" width="220" height="56" />
+            <Label id="btnToggleHiddenLbl" text="Ver Ocultas" width="220" height="56" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+        <Group id="btnBack" translation="[1692, 18]">
+            <Poster id="btnBackBg" uri="pkg:/images/btn_normal.9.png" width="180" height="56" />
+            <Label text="Voltar" width="180" height="56" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+
+        <!-- Coluna 1: Categorias -->
+        <Poster uri="pkg:/images/panel_bg.9.png" translation="[36, 112]" width="360" height="890" />
+        <Label text="CATEGORIAS" translation="[56, 130]" width="320" height="32" font="font:SmallBoldSystemFont" color="0x00A8FFFF" />
+        <MarkupList id="categoryList" translation="[51, 174]" itemComponentName="CategoryItem" itemSize="[330, 58]" numRows="12" itemSpacing="[0, 8]" />
+
+        <!-- Coluna 2: Lista de Canais -->
+        <Poster uri="pkg:/images/panel_bg.9.png" translation="[414, 112]" width="636" height="890" />
+        <Label id="channelListTitle" text="CANAIS" translation="[436, 130]" width="590" height="32" font="font:SmallBoldSystemFont" color="0x00A8FFFF" />
+        <MarkupList id="channelList" translation="[432, 174]" itemComponentName="ChannelItem" itemSize="[600, 84]" numRows="9" itemSpacing="[0, 8]" />
+        <Label id="emptyChannelLbl" text="Nenhum canal encontrado." translation="[436, 460]" width="590" height="60" horizAlign="center" font="font:SmallSystemFont" color="0x64748BFF" visible="false" />
+
+        <!-- Coluna 3: Detalhes e EPG do Canal -->
+        <Poster uri="pkg:/images/panel_bg.9.png" translation="[1068, 112]" width="816" height="890" />
+        <Poster id="previewBanner" translation="[1100, 144]" width="752" height="300" uri="pkg:/images/hero_banner.png" loadDisplayMode="scaleToZoom" />
+        <Poster id="detailLogo" translation="[1132, 184]" width="180" height="114" loadDisplayMode="scaleToFit"
+            loadingBitmapUri="pkg:/images/placeholder_channel.png"
+            failedBitmapUri="pkg:/images/placeholder_channel.png" />
+        <Label id="detailTitle" translation="[1334, 188]" width="490" height="44" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <Label id="detailCat" translation="[1334, 240]" width="490" height="30" font="font:SmallSystemFont" color="0x38BDF8FF" />
+        <Label id="detailNum" translation="[1334, 276]" width="490" height="28" font="font:SmallBoldSystemFont" color="0x94A3B8FF" />
+
+        <!-- Aviso / Dica de Acao -->
+        <Poster uri="pkg:/images/btn_focus.9.png" translation="[1132, 344]" width="320" height="60" />
+        <Label text="OK: ASSISTIR TELA CHEIA" translation="[1132, 344]" width="320" height="60" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+
+        <!-- Bloco EPG Atual e Proximo -->
+        <Label text="PROGRAMACAO (EPG)" translation="[1100, 470]" width="752" height="32" font="font:SmallBoldSystemFont" color="0x00A8FFFF" />
+        <Rectangle translation="[1100, 514]" width="752" height="230" color="0x0F1A30FF" />
+        <Label id="epgNowTime" translation="[1124, 530]" width="700" height="24" font="font:SmallestBoldSystemFont" color="0x38BDF8FF" />
+        <Label id="epgNowTitle" translation="[1124, 560]" width="700" height="36" font="font:MediumBoldSystemFont" color="0xFFFFFFFF" />
+        <Rectangle translation="[1124, 606]" width="700" height="8" color="0x1E293BFF" />
+        <Rectangle id="epgProgress" translation="[1124, 606]" width="0" height="8" color="0x00A8FFFF" />
+        <Label id="epgNowDesc" translation="[1124, 626]" width="700" height="104" wrap="true" numLines="4" font="font:SmallestSystemFont" color="0xCBD5E1FF" />
+
+        <Rectangle translation="[1100, 760]" width="752" height="120" color="0x0B1324FF" />
+        <Label id="epgNextTime" translation="[1124, 776]" width="700" height="24" font="font:SmallestBoldSystemFont" color="0x94A3B8FF" />
+        <Label id="epgNextTitle" translation="[1124, 808]" width="700" height="32" font="font:SmallBoldSystemFont" color="0xE2E8F0FF" />
+
+        <Label id="paginationLbl" translation="[1100, 910]" width="752" height="30" font="font:SmallestSystemFont" color="0x94A3B8FF" />
+        <Label text="* (Opcoes): Favoritar canal ou Ocultar categoria selecionada" translation="[1100, 948]" width="752" height="30" font="font:SmallestSystemFont" color="0x64748BFF" />
+
+        <!-- Rodape -->
+        <Label text="SETAS: Navegar • OK: Assistir / Selecionar • *: Favoritar / Ocultar Categoria • VOLTAR: Menu" translation="[48, 1024]" width="1824" height="28" font="font:SmallestSystemFont" color="0x64748BFF" />
+    </children>
+
+    <script type="text/brightscript" uri="pkg:/source/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/source/StorageManager.brs" />
+    <script type="text/brightscript" uri="pkg:/source/XMLTVParser.brs" />
+    <script type="text/brightscript" uri="pkg:/components/scenes/LiveTVScene.brs" />
+</component>

@@ -1,0 +1,22 @@
+# XStream IPTV Player - Roku Channel Manifest
+title=XStream IPTV Player
+major_version=1
+minor_version=0
+build_version=1
+
+# UI Resolution (SceneGraph scales FHD 1920x1080 cleanly across HD/FHD/4K)
+ui_resolutions=fhd
+
+# Channel Store & Home Screen Icons
+mm_icon_focus_fhd=pkg:/images/channel_icon_fhd.png
+mm_icon_focus_hd=pkg:/images/channel_icon_hd.png
+
+# Splash Screen
+splash_screen_fhd=pkg:/images/splash_fhd.png
+splash_screen_hd=pkg:/images/splash_hd.png
+splash_color=#060B16
+splash_min_time=1000
+
+# Network / Playback Capabilities
+supports_input_launch=1
+bs_const=debug=false

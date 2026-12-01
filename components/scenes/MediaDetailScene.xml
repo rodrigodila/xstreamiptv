@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MediaDetailScene" extends="Group">
+    <interface>
+        <field id="eventOutput" type="assocarray" />
+        <function name="onShow" />
+        <function name="onHide" />
+    </interface>
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x060B16FF" />
+
+        <!-- Backdrop -->
+        <Poster id="backdropImg" width="1920" height="540" uri="pkg:/images/hero_banner.png" loadDisplayMode="scaleToZoom" opacity="0.28" />
+        <Rectangle width="1920" height="540" color="0x060B16A8" />
+
+        <!-- Poster -->
+        <Poster id="posterImg" translation="[96, 112]" width="420" height="630" loadDisplayMode="scaleToZoom"
+            loadingBitmapUri="pkg:/images/placeholder_poster.png"
+            failedBitmapUri="pkg:/images/placeholder_poster.png" />
+
+        <!-- Informacoes e Sinopse -->
+        <Label id="typeBadge" text="DETALHES E SINOPSE" translation="[564, 112]" width="1260" height="28" font="font:SmallestBoldSystemFont" color="0x00A8FFFF" />
+        <Label id="titleLbl" text="" translation="[564, 148]" width="1260" height="54" font="font:LargeBoldSystemFont" color="0xFFFFFFFF" />
+        <Label id="metaLbl" text="" translation="[564, 210]" width="1260" height="32" font="font:SmallBoldSystemFont" color="0x38BDF8FF" />
+        <Label id="genreLbl" text="" translation="[564, 248]" width="1260" height="28" font="font:SmallSystemFont" color="0x94A3B8FF" />
+        <Label id="creditsLbl" text="" translation="[564, 282]" width="1260" height="26" font="font:SmallestSystemFont" color="0x94A3B8FF" />
+
+        <Poster id="plotPanelBg" uri="pkg:/images/panel_bg.9.png" translation="[564, 326]" width="1260" height="404" />
+        <Poster id="plotFocusBorder" uri="pkg:/images/card_focus.9.png" translation="[564, 326]" width="1260" height="404" visible="false" />
+        <Label text="SINOPSE" translation="[592, 344]" width="1204" height="28" font="font:SmallestBoldSystemFont" color="0x00A8FFFF" />
+        <ScrollableText id="plotScroll" translation="[592, 382]" width="1204" height="324"
+            font="font:SmallSystemFont" color="0xE2E8F0FF" text="Carregando sinopse..." />
+
+        <Label id="loadingLbl" text="Carregando sinopse e detalhes do servidor..." translation="[564, 740]" width="800" height="26" font="font:SmallestSystemFont" color="0x94A3B8FF" visible="false" />
+
+        <!-- Botoes de Acao -->
+        <Group id="btnPrimary" translation="[564, 782]">
+            <Poster id="btnPrimaryBg" uri="pkg:/images/btn_focus.9.png" width="340" height="70" />
+            <Label id="btnPrimaryLbl" text="ASSISTIR" width="340" height="70" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+        <Group id="btnFav" translation="[924, 782]">
+            <Poster id="btnFavBg" uri="pkg:/images/btn_normal.9.png" width="260" height="70" />
+            <Label id="btnFavLbl" text="FAVORITAR" width="260" height="70" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+        <Group id="btnBack" translation="[1204, 782]">
+            <Poster id="btnBackBg" uri="pkg:/images/btn_normal.9.png" width="220" height="70" />
+            <Label text="VOLTAR" width="220" height="70" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+
+        <Label text="ESQUERDA / DIREITA: Selecionar botao  -  CIMA: Rolar sinopse  -  OK: Confirmar  -  VOLTAR: Retornar" translation="[96, 1020]" width="1728" height="28" font="font:SmallestSystemFont" color="0x64748BFF" />
+    </children>
+
+    <script type="text/brightscript" uri="pkg:/source/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/source/StorageManager.brs" />
+    <script type="text/brightscript" uri="pkg:/source/PlaybackManager.brs" />
+    <script type="text/brightscript" uri="pkg:/components/scenes/MediaDetailScene.brs" />
+</component>

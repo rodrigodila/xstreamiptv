@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="ProfileScene" extends="Group">
+    <interface>
+        <field id="eventOutput" type="assocarray" />
+        <function name="onShow" />
+        <function name="onHide" />
+    </interface>
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x060B16FF" />
+
+        <Rectangle width="1920" height="92" color="0x0B1324FF" />
+        <Poster uri="pkg:/images/icon_profile.png" translation="[48, 28]" width="36" height="36" />
+        <Label text="PERFIL / CONTA IPTV" translation="[98, 24]" width="560" height="44" font="font:LargeBoldSystemFont" color="0xF8FAFCFF" />
+
+        <Group id="btnBack" translation="[1680, 18]">
+            <Poster id="btnBackBg" uri="pkg:/images/btn_normal.9.png" width="192" height="56" />
+            <Label text="Voltar" width="192" height="56" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+
+        <Poster uri="pkg:/images/panel_bg.9.png" translation="[260, 150]" width="1400" height="760" />
+        <Label id="connNameLbl" translation="[320, 196]" width="1280" height="48" font="font:LargeBoldSystemFont" color="0x00A8FFFF" />
+        <Label id="connTypeLbl" translation="[320, 250]" width="1280" height="32" font="font:SmallBoldSystemFont" color="0x38BDF8FF" />
+
+        <Rectangle translation="[320, 304]" width="1280" height="2" color="0x1E293BFF" />
+
+        <!-- Grade de Informacoes da Conta -->
+        <Label text="Usuario / Servidor:" translation="[320, 340]" width="360" height="34" font="font:SmallBoldSystemFont" color="0x94A3B8FF" />
+        <Label id="userServerLbl" translation="[700, 340]" width="900" height="34" font="font:SmallSystemFont" color="0xF8FAFCFF" />
+
+        <Label text="Status da Conta:" translation="[320, 404]" width="360" height="34" font="font:SmallBoldSystemFont" color="0x94A3B8FF" />
+        <Label id="statusLbl" translation="[700, 404]" width="900" height="34" font="font:SmallBoldSystemFont" color="0x22C55EFF" />
+
+        <Label text="Data de Expiracao:" translation="[320, 468]" width="360" height="34" font="font:SmallBoldSystemFont" color="0x94A3B8FF" />
+        <Label id="expLbl" translation="[700, 468]" width="900" height="34" font="font:SmallSystemFont" color="0xF8FAFCFF" />
+
+        <Label text="Conexoes Simultaneas:" translation="[320, 532]" width="360" height="34" font="font:SmallBoldSystemFont" color="0x94A3B8FF" />
+        <Label id="consLbl" translation="[700, 532]" width="900" height="34" font="font:SmallSystemFont" color="0xF8FAFCFF" />
+
+        <Label text="Conteudo Carregado:" translation="[320, 596]" width="360" height="34" font="font:SmallBoldSystemFont" color="0x94A3B8FF" />
+        <Label id="catalogStatsLbl" translation="[700, 596]" width="900" height="34" font="font:SmallSystemFont" color="0xF8FAFCFF" />
+
+        <Label text="Seguranca:" translation="[320, 660]" width="360" height="34" font="font:SmallBoldSystemFont" color="0x94A3B8FF" />
+        <Label text="Credenciais protegidas localmente (sem exposicao em logs)" translation="[700, 660]" width="900" height="34" font="font:SmallSystemFont" color="0x94A3B8FF" />
+
+        <!-- Botoes -->
+        <Group id="btnSwitch" translation="[320, 770]">
+            <Poster id="btnSwitchBg" uri="pkg:/images/btn_focus.9.png" width="380" height="68" />
+            <Label text="TROCAR / ADICIONAR CONTA" width="380" height="68" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+        <Group id="btnSettings" translation="[730, 770]">
+            <Poster id="btnSettingsBg" uri="pkg:/images/btn_normal.9.png" width="340" height="68" />
+            <Label text="GERENCIAR CONEXOES" width="340" height="68" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+
+        <Label text="SETAS: Navegar • OK: Selecionar • VOLTAR: Menu" translation="[64, 1024]" width="1792" height="28" font="font:SmallestSystemFont" color="0x64748BFF" />
+    </children>
+
+    <script type="text/brightscript" uri="pkg:/source/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/source/StorageManager.brs" />
+    <script type="text/brightscript" uri="pkg:/components/scenes/ProfileScene.brs" />
+</component>

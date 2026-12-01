@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="SearchScene" extends="Group">
+    <interface>
+        <field id="eventOutput" type="assocarray" />
+        <function name="onShow" />
+        <function name="onHide" />
+    </interface>
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x060B16FF" />
+
+        <Rectangle width="1920" height="92" color="0x0B1324FF" />
+        <Poster uri="pkg:/images/icon_search.png" translation="[48, 28]" width="36" height="36" />
+        <Label text="PESQUISAR NO CATALOGO" translation="[98, 24]" width="560" height="44" font="font:LargeBoldSystemFont" color="0xF8FAFCFF" />
+
+        <Group id="btnBack" translation="[1680, 18]">
+            <Poster id="btnBackBg" uri="pkg:/images/btn_normal.9.png" width="192" height="56" />
+            <Label text="Voltar" width="192" height="56" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+
+        <!-- Teclado Esquerda -->
+        <Poster uri="pkg:/images/panel_bg.9.png" translation="[48, 120]" width="630" height="860" />
+        <Label text="Digite pelo menos 2 letras:" translation="[80, 146]" width="566" height="32" font="font:SmallBoldSystemFont" color="0x00A8FFFF" />
+        <MiniKeyboard id="miniKeyboard" translation="[76, 196]" />
+
+        <!-- Resultados Direita -->
+        <Poster uri="pkg:/images/panel_bg.9.png" translation="[704, 120]" width="1168" height="860" />
+        <Label id="resultsHeader" text="RESULTADOS" translation="[738, 146]" width="1100" height="34" font="font:MediumBoldSystemFont" color="0x00A8FFFF" />
+        <MarkupList id="resultsList" translation="[738, 198]" itemComponentName="ListOptionItem" itemSize="[1100, 78]" numRows="8" itemSpacing="[0, 10]" />
+        <Label id="emptyLbl" text="Digite o nome de um canal, filme ou serie." translation="[738, 500]" width="1100" height="48" horizAlign="center" font="font:SmallSystemFont" color="0x64748BFF" />
+
+        <Label text="SETAS: Navegar • DIREITA (borda do teclado): Ir para Resultados • VOLTAR: Menu" translation="[48, 1024]" width="1824" height="28" font="font:SmallestSystemFont" color="0x64748BFF" />
+        <Timer id="debounceTimer" duration="0.4" repeat="false" />
+    </children>
+
+    <script type="text/brightscript" uri="pkg:/source/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/source/StorageManager.brs" />
+    <script type="text/brightscript" uri="pkg:/components/scenes/SearchScene.brs" />
+</component>

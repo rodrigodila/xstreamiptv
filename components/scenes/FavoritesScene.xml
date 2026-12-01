@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="FavoritesScene" extends="Group">
+    <interface>
+        <field id="eventOutput" type="assocarray" />
+        <function name="onShow" />
+        <function name="onHide" />
+    </interface>
+
+    <children>
+        <Rectangle width="1920" height="1080" color="0x060B16FF" />
+
+        <!-- Barra Superior -->
+        <Rectangle width="1920" height="92" color="0x0B1324FF" />
+        <Poster uri="pkg:/images/icon_favorites.png" translation="[48, 28]" width="36" height="36" />
+        <Label text="FAVORITOS" translation="[98, 24]" width="360" height="44" font="font:LargeBoldSystemFont" color="0xF8FAFCFF" />
+
+        <!-- Abas de Filtro -->
+        <Group id="tab0" translation="[480, 20]">
+            <Poster id="tab0Bg" uri="pkg:/images/btn_focus.9.png" width="170" height="52" />
+            <Label text="Todos" width="170" height="52" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+        <Group id="tab1" translation="[666, 20]">
+            <Poster id="tab1Bg" uri="pkg:/images/btn_normal.9.png" width="190" height="52" />
+            <Label text="TV ao Vivo" width="190" height="52" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+        <Group id="tab2" translation="[872, 20]">
+            <Poster id="tab2Bg" uri="pkg:/images/btn_normal.9.png" width="170" height="52" />
+            <Label text="Filmes" width="170" height="52" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+        <Group id="tab3" translation="[1058, 20]">
+            <Poster id="tab3Bg" uri="pkg:/images/btn_normal.9.png" width="170" height="52" />
+            <Label text="Series" width="170" height="52" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+        <Group id="btnBack" translation="[1692, 20]">
+            <Poster id="btnBackBg" uri="pkg:/images/btn_normal.9.png" width="180" height="52" />
+            <Label text="Voltar" width="180" height="52" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont" color="0xFFFFFFFF" />
+        </Group>
+
+        <!-- Grade de Favoritos -->
+        <Poster uri="pkg:/images/panel_bg.9.png" translation="[64, 116]" width="1792" height="886" />
+        <MarkupGrid id="favGrid" translation="[106, 146]" itemComponentName="PosterCard"
+            itemSize="[230, 330]" numColumns="6" numRows="2" itemSpacing="[62, 36]" vertFocusAnimationStyle="floatingFocus" />
+        <Label id="emptyLbl" text="Nenhum item nos favoritos ainda. Pressione * em qualquer canal, filme ou serie para adicionar." translation="[120, 510]" width="1680" height="60" horizAlign="center" font="font:SmallSystemFont" color="0x64748BFF" visible="false" />
+
+        <Label text="SETAS: Navegar • OK: Abrir/Reproduzir • *: Remover dos Favoritos • VOLTAR: Menu" translation="[64, 1024]" width="1792" height="28" font="font:SmallestSystemFont" color="0x64748BFF" />
+    </children>
+
+    <script type="text/brightscript" uri="pkg:/source/Config.brs" />
+    <script type="text/brightscript" uri="pkg:/source/StorageManager.brs" />
+    <script type="text/brightscript" uri="pkg:/components/scenes/FavoritesScene.brs" />
+</component>
