@@ -31,3 +31,6 @@ Cliente IPTV de alto desempenho desenvolvido nativamente em **BrightScript** e *
 - **1. Armazenamento Local**: Suas credênciais IPTV, favoritos, historico e configurações são armazenados exclusivamente na memoria local do seu dispositivo Roku de forma protegida. 
 - **2. Sem Coleta de Dados**: Este aplicativo não envia, vende ou compartilha suas credênciais, listas ou habitos de visualização para servidores de terceiros. 
 - **3. Conteúdo**: O XStream IPTV Player e apenas um reprodutor de midia e não fornece nem hospeda qualquer conteúdo audiovisual. O usuário e responsavel pelas listas e streams adicionados.
+
+
+![Screenshot](docs/screenshot.jpg)
